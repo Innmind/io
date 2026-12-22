@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- Requires `innmind/validation:~3.3`
+- Requires `innmind/static-analysis:~2.1`
+
 ## 4.2.0 - 2026-08-23
 
 ### Added

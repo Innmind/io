@@ -15,7 +15,7 @@ use Innmind\Immutable\Str;
 final class Chunk
 {
     /**
-     * @param pure-Closure(Implementation): Frame $build
+     * @param pure-Closure(Implementation<*>): Frame<*> $build
      * @param int<1, max> $size
      */
     private function __construct(
@@ -28,7 +28,7 @@ final class Chunk
      * @internal
      * @psalm-pure
      *
-     * @param pure-Closure(Implementation): Frame $build
+     * @param pure-Closure(Implementation<*>): Frame<*> $build
      * @param int<1, max> $size
      */
     public static function of(

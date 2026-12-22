@@ -13,7 +13,7 @@ use Innmind\IO\{
     Exception\RuntimeException,
 };
 use Innmind\Validation\{
-    Is,
+    Type,
     Of,
     Constraint,
     Failure,
@@ -56,7 +56,7 @@ final class AmbientAuthority implements Implementation
         $this->file = $file;
         $meta = \stream_get_meta_data($resource);
 
-        if ($meta['seekable'] && \substr($meta['uri'], 0, 9) !== 'php://std') {
+        if ($meta['seekable'] && \substr($meta['uri'] ?? '', 0, 9) !== 'php://std') {
             //stdin, stdout and stderr are not seekable
             $this->seekable = true;
             $this->rewind();
@@ -170,6 +170,7 @@ final class AmbientAuthority implements Implementation
             return true;
         }
 
+        /** @psalm-suppress ImpureFunctionCall */
         return \feof($this->resource);
     }
 
@@ -185,8 +186,8 @@ final class AmbientAuthority implements Implementation
         }
 
         /** @var Constraint<int, int<0, max>> */
-        $positive = Is::value(0)->or(
-            Is::int()->positive(),
+        $positive = Type::value(0)->or(
+            Type::int()->positive(),
         );
         /** @var Constraint<mixed, resource> */
         $resource = Of::callable(static fn(mixed $resource) => match (\is_resource($resource)) {
@@ -195,10 +196,10 @@ final class AmbientAuthority implements Implementation
         });
         $validate = $resource
             ->map(\fstat(...))
-            ->and(Is::shape(
+            ->and(Type::shape(
                 'size',
-                Is::string()
-                    ->or(Is::int())
+                Type::string()
+                    ->or(Type::int())
                     ->map(static fn($size) => (int) $size)
                     ->and($positive)
                     ->map(Size::of(...)),

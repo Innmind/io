@@ -100,8 +100,12 @@ final class Frame
     /**
      * @psalm-pure
      * @template A
+     * @template B
+     * @template C
      *
      * @param callable(...mixed): A $map
+     * @param self<B> $first
+     * @param self<C> $rest
      *
      * @return self<A>
      */
