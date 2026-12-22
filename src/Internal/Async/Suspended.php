@@ -31,6 +31,7 @@ final class Suspended
      * @param Maybe<Period> $timeout
      * @param Sequence<Stream|Server> $read
      * @param Sequence<Stream> $write
+     * @param Maybe<Period> $remaining
      */
     private function __construct(
         private Point $at,

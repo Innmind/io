@@ -12,7 +12,7 @@ use Innmind\Url\{
     Path,
     RelativePath,
 };
-use Innmind\Validation\Is;
+use Innmind\Validation\Type;
 use Innmind\Mutable\Map;
 use Innmind\Immutable\{
     Attempt,
@@ -159,6 +159,6 @@ final class Disk
     private static function parts(Path $path): Sequence
     {
         return Sequence::of(...\explode('/', $path->toString()))
-            ->keep(Is::string()->nonEmpty()->asPredicate());
+            ->keep(Type::string()->nonEmpty()->asPredicate());
     }
 }

@@ -11,7 +11,6 @@ use Innmind\IO\{
     Exception\RuntimeException,
 };
 use Innmind\Url\Path;
-use Innmind\Validation\Is;
 use Innmind\Immutable\{
     Str,
     Attempt,
